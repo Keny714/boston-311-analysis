@@ -1,0 +1,18 @@
+# Keep source snapshots out of git history.
+data/raw/*.csv
+!data/raw/README.md
+
+# Large immutable source downloads and local dependencies
+data/raw/acs2024/*.dat
+data/raw/geography/*.json
+work/
+__pycache__/
+
+# Regenerable request-level output and machine-local migration record
+data/processed/equity_cohort_*.csv
+migration_manifest.json
+# Local environments and reproducible builds
+/.venv/
+/build/
+.pytest_cache/
+/private/

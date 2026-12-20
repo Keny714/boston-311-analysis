@@ -1,0 +1,13 @@
+model,feature,auc_drop
+Logistic regression,type,0.10346024497567474
+Logistic regression,neighborhood,0.009664391928024115
+Logistic regression,weekday,0.01155816860714746
+Logistic regression,season,0.0002419707928209188
+Logistic regression,hour,0.037627958306956644
+Logistic regression,backlog,0.06067349222327482
+Gradient boosting,type,0.18260701325622797
+Gradient boosting,neighborhood,0.018014752449010702
+Gradient boosting,weekday,0.034246971705692276
+Gradient boosting,season,0.0027070310740873182
+Gradient boosting,hour,0.14458691698791895
+Gradient boosting,backlog,0.07318109316555754

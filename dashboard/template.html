@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boston 311 · Neighborhoods and time to closure</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#fbfaf6;--ink:#202c30;--accent:#00645f;--sub:#4d5b60;--graph:#687476;--rule:#c5ccc8;--serif:Georgia,"Times New Roman",serif}
+body{background:var(--paper);color:var(--ink);margin:0 auto;padding:0 5%;max-width:1212px;font:18px/1.55 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(37px,5vw,58px)/1.06 var(--serif);text-wrap:balance;letter-spacing:-.035em;max-width:28ch;margin:32px 0 20px}
+h2{font:normal clamp(25px,3vw,31px)/1.18 var(--serif);letter-spacing:-.018em;margin-bottom:16px}
+h3{font: bold 18px/1.3 var(--serif)}
+p,li{max-width:69ch;margin:12px 0}
+header{border-top:4px solid;margin-top:26px}
+.mast,.cap,label,summary,small,figcaption,table,button{font:14px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.mast{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:10px 0;color:var(--sub)}
+.mast strong{color:var(--accent);letter-spacing:.1em}
+.lead{font:normal 1.18em/1.4 var(--serif);max-width:65ch}
+strong,summary,a{color:var(--accent)}
+section,aside,footer{border-top:1px solid;margin:42px 0;padding-top:22px}
+aside{border-left:4px solid var(--accent);border-top:0;padding:0 0 0 24px}
+small,.cap,figcaption{color:var(--sub);display:block;max-width:84ch}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+details{border-top:1px solid var(--rule);margin-top:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;top:-100px;background:var(--paper)}.skip:focus{top:5px}
+.map{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:4%}
+svg{width:100%;display:block;height:430px}
+path{stroke:var(--paper);stroke-width:1.4;cursor:pointer}
+path.active{stroke:var(--ink);stroke-width:3;paint-order:stroke fill}
+path:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+svg text.peer{font-size:15px;font-weight:500}
+svg text{font:bold 19px "Segoe UI",sans-serif;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round;paint-order:stroke;fill:var(--ink);pointer-events:none}
+#reading{display:block;font:31px/1.15 var(--serif);margin:20px 0;color:var(--accent)}
+#legend{display:flex;gap:12px;align-items:center;margin:16px 0}
+#legend i{background:linear-gradient(to right,#57908c,#003831);height:10px;flex:1}
+select{background:var(--paper);color:var(--ink);font:inherit;font-weight:500;border:1px solid var(--graph);border-radius:0;padding:9px 6px;display:block;width:100%;min-width:0;margin-top:5px}
+.map label{max-width:none}
+label{color:var(--sub);display:block;min-width:0;max-width:320px}
+#filters{display:grid;grid-template-columns:1fr 1fr 1.2fr 2.4fr 2fr;gap:12px;margin:20px 0}
+#stats{display:block;margin:20px 0 8px;font-weight:600}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+td,th{border-bottom:1px solid var(--rule);padding:7px 8px}
+th{font-weight:500}th:first-child,td:first-child{text-align:left;padding-left:0}
+thead{color:var(--sub)}
+button{color:var(--accent);background:transparent;border:none;cursor:pointer;padding:4px}
+.scroll{overflow:auto;padding:8px}
+.scroll button{min-height:30px}
+:focus-visible{scroll-margin-block:54px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.forest{margin:14px 0}
+.forest th:first-child{width:27%}
+.forest td:nth-child(n+3){width:1%;padding-left:18px}
+.plot,.axis{position:relative}
+.axis span{position:absolute;transform:translateX(-50%);bottom:6px}
+.plot>*{position:absolute;top:50%;transform:translateY(-50%)}
+.plot i{height:100%;border-left:2px dashed var(--graph)}
+.plot b,.plot em{background:var(--graph);height:2px}
+.plot em{height:9px;width:9px;border-radius:50%;transform:translate(-50%,-50%)}
+.hit .plot b,.hit .plot em{background:var(--accent)}
+.hit .plot em{border-radius:0;transform:translate(-50%,-50%) rotate(45deg)}
+.hit th,.hit td:last-child{color:var(--accent);font-weight:bold}
+.flag{display:inline-block;margin-left:9px;font-weight:400}
+article{margin-top:30px}
+article .flag{font-size:12px}
+article p{margin:4px 0;color:var(--sub);font-size:14px}
+.bar{display:inline-block;height:7px;background:var(--accent)}
+ul{padding-left:22px}
+@media screen and (max-width:850px){
+.map{grid-template-columns:1fr;gap:14px}
+svg{height:340px}.map label{max-width:none}
+#filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#filters label:last-child{grid-column:1/-1;max-width:none}
+.forest,.forest tbody{display:block}
+.forest tr{display:grid;grid-template-columns:auto 1fr auto;gap:3px 5px;border-bottom:1px solid var(--rule);padding:9px 0}
+.forest thead{display:block}.forest thead tr{display:block}
+.forest thead th{display:none}.forest thead .axis{display:block;height:24px}
+.forest td,.forest th,.forest td:nth-child(n+3),.forest th:first-child{padding:0;width:auto;border:0;text-align:left}
+.forest th,.plot{grid-column:1/-1}.plot{height:20px}
+.forest td:nth-child(4):before{content:"N "}.forest td:last-child:before{content:"q "}
+.forest td:last-child{text-align:right}
+.forest td:nth-child(3):after{content:" pp"}
+.forest thead .axis:before{content:"Gap [95% interval]";font-size:12px;position:absolute;right:0;top:0}
+.forest .axis span{font-size:12px;top:0}
+.forest .plot i{border-color:var(--ink)}
+}
+@media screen and (max-width:480px){.forest tr{grid-template-columns:1fr auto}.forest td:nth-child(3){grid-column:1/-1}svg{height:300px}.mast{flex-wrap:wrap;gap:4px}.lead{font-size:18px}}
+th button:after{content:" ↕"}
+th[aria-sort=ascending] button:after{content:" ↑"}
+th[aria-sort=descending] button:after{content:" ↓"}
+@media screen and (max-width:480px){
+svg text{font-size:22px}
+.mast{font-size:13px}.map h3{margin-top:6px}
+}
+#printLimits{display:none}
+@media print{
+svg text.peer{display:none}
+@page{size:letter;margin:12mm}
+*{print-color-adjust:exact}
+body{max-width:none;padding:0;font-size:10pt;line-height:1.28}
+header{margin:0}h1{font-size:25pt;margin:10px 0;max-width:none}h2,#reading{font-size:16pt;margin:8px 0}
+.lead,h3{font-size:11pt}.mast,.cap,figcaption,small,article p{font-size:9pt}
+.screen,.skip,label,.mapData,summary,footer{display:none!important}
+section,aside,article{margin:6px 0;padding-top:3px}
+main>aside{display:none}
+#printLimits{display:block}
+#deadlines details{margin-top:4px}
+p{max-width:none;margin:6px 0}
+.map{display:grid;grid-template-columns:48% 1fr}svg{height:207px}
+.forest{display:table;font-size:8pt;line-height:1.19;margin:3px 0}
+.forest thead{display:table-header-group}.forest tbody{display:table-row-group}
+.forest tr{display:table-row}
+.forest th,.forest td,.forest thead th,.forest thead .axis,.forest td:nth-child(n+3){display:table-cell;padding:0 4px;height:auto;border-bottom:1px solid var(--rule)}
+.forest td:before,.forest td:after{content:none!important}
+.forest .plot,.forest .axis{width:32%}.axis span{bottom:0}
+#deadlines{break-before:page}.flag{font-size:7pt}
+.forest .plot{height:13px}.forest thead .axis{height:18px}
+}</style>
+<a class="skip" href="#explore">Skip to request explorer</a>
+<header>
+<div class="mast"><strong>BOSTON 311</strong><span>RECORDS requests · Independent analysis</span></div>
+<h1>Do some Boston neighborhoods wait longer for 311 requests to close?</h1>
+<p class="lead">West Roxbury’s adjusted share still open after 30 days exceeded East Boston’s by <strong>HEADLINE</strong> in the CATEGORY_COUNT-category comparison. Across all categories the gap shrinks to <strong>WIDE_ESTIMATE</strong>, with an interval that includes zero.</p>
+<p class="cap">PARKING_WEIGHT Closure is administrative and may differ from work completed.</p>
+</header>
+<main>
+<section>
+<h2>Where were more requests still open at 30 days?</h2>
+<figure class="map">
+MAP_SVG
+<figcaption>
+<h3>Legacy comparison · 2023–2024</h3>
+<p>BASELINE_SCOPE</p>
+<label>Map metric<select id="metric"><option>Adjusted open share at day 30</option><option>Comparable requests</option></select></label>
+<div id="legend"><span></span><i></i><span></span></div>
+<output id="reading" aria-live="polite"></output>
+<p class="screen">Hover, tap or tab to inspect an area. Only neighborhoods with comparable data appear. Explorer filters apply below.</p>
+</figcaption></figure>
+<details class="mapData"><summary>View map values and 95% intervals</summary><table><thead><tr><th>Neighborhood</th><th>Comparable requests</th><th>Still open at 30 days</th><th>95% interval</th></tr></thead><tbody>ALL_MAP_ROWS</tbody></table></details>
+</section>
+<section>
+<h2>The gap shrinks when all categories are included</h2>
+<p>BROAD_GAP</p>
+<h3>West Roxbury minus East Boston</h3>
+<p class="cap">Adjusted gaps in percentage points with 95% intervals. The dashed line marks zero.</p>
+FOREST_ROWS
+<small>Legacy uses a common request mix. Broader comparisons match system, category and month. The legacy interval does not adjust for choosing the largest observed gap. A dash means no BH q-value was reported.</small>
+</section>
+<div id="printLimits"></div>
+<section id="deadlines">
+<h2>Where were service deadlines missed more often?</h2>
+<p>Each estimate compares one neighborhood with the equally weighted neighborhood mean. Positive values indicate more missed deadlines. A miss means a case closed late or stayed open past the recorded target. Target edits cannot be verified.</p>
+<details open id="models"><summary>Compare both models · 95% intervals in percentage points</summary>
+<p class="cap">Dashed lines mark zero. Highlighted rows pass Benjamini–Hochberg correction (q &lt; 0.05) within that model. Intervals are pointwise.</p>
+SLA_PANEL</details>
+</section>
+<aside><h2>What this does not show</h2>
+<p>PARKING_WEIGHT Closure is administrative and may differ from work completed.</p>
+<p>These signals are exploratory because we fit several specifications. COVERAGE_LIMIT</p></aside>
+<section id="explore" class="screen" tabindex="-1"><h2>Explore reported requests and time to administrative closure</h2>
+<p>The legacy and new systems overlap in 2025–2026. Coverage varies by source. The Neighborhood filter uses the 311 label. The comparison panels use Census neighborhood polygons, so the two can differ.</p>
+<div id="filters" role="group" aria-label="Filter requests"></div>
+<output id="stats" aria-live="polite">Loading records…</output>
+<small>Median among timestamped closures, using durations rounded to the nearest minute. Missing closure dates are counted separately. A month is flagged when any selected request opened within 90 days of its source snapshot cutoff.</small>
+<details><summary>Monthly volume and closure times</summary><table><thead><tr><th>Opened</th><th>Requests</th><th>Relative volume</th><th>Median hours</th><th>% without close date</th></tr></thead><tbody id="trend"></tbody></table></details></section>
+<section class="screen"><h2>How do neighborhoods compare across periods?</h2><label>Comparison period<select id="period" onchange="document.querySelectorAll('[data-period]').forEach(panel=>panel.hidden=panel.dataset.period!==this.value)"><option value="baseline">2023–2024 — Legacy baseline</option>PERIOD_OPTIONS</select></label><div data-period="baseline"><p>BASELINE_SCOPE</p><details><summary>View adjusted 30-day nonclosure rates</summary><table><thead><tr><th>Neighborhood</th><th>Still open at 30 days</th><th>95% interval</th></tr></thead><tbody>EQUITY_PLACEHOLDER</tbody></table></details></div>TRANSITION_PANELS</section>
+<section class="screen"><h2>How were the comparisons made?</h2>
+<p>Legacy uses a common request mix. Broader comparisons match system, category and month.</p>
+<p>The parking-excluded versions omit Lagan Parking Enforcement and Creatio Illegal Parking. The city mean gives every neighborhood equal weight, including East Boston.</p>
+<p>BH correction runs separately within each outcome, scope and reference. Intervals are pointwise. The recorded deadline may have changed after opening.</p>
+</section>
+<section class="screen"><h2>What the city can act on</h2><ul><li>CATEGORY_COUNT categories. BASELINE_SCOPE PARKING_WEIGHT</li><li>BROAD_GAP</li><li>SLA_SIGNALS</li></ul><p><strong>Recommendation.</strong> Review parking-enforcement closure practices in areas with longer recorded waits and check a sample of cases against actual service delivery.</p></section></main>
+<script>
+const packed='DATA_PLACEHOLDER';
+const byId=id=>document.getElementById(id);
+const [metric,legend,reading,filters,stats,trend,models]=['metric','legend','reading','filters','stats','trend','models'].map(byId);
+const areas=[...document.querySelectorAll('path[data-name]')];
+const mapLabel=document.createElementNS('http://www.w3.org/2000/svg','text');
+const svg=areas[0].ownerSVGElement;
+const peers=document.createElementNS(svg.namespaceURI,'g');
+const pin=document.createElementNS(svg.namespaceURI,'circle');
+pin.setAttribute('r',5);
+pin.setAttribute('stroke','#fbfaf6');
+pin.setAttribute('stroke-width',2);
+pin.setAttribute('fill','#202c30');
+for(const node of [pin,mapLabel,peers]){
+ node.setAttribute('aria-hidden','true');
+ node.style.pointerEvents='none';
+ svg.append(node);
+}
+function labelArea(p){
+ const view=svg.viewBox.baseVal;
+ const placed=[];
+ peers.replaceChildren();
+ function place(area, label, required){
+  label.textContent=area.dataset.name;
+  const w=label.getComputedTextLength();
+  const x=Math.max(0,Math.min(area.dataset.x-w/2,view.width-w-10));
+  const y=Math.max(22,Math.min(490,+area.dataset.y-12));
+  if(!required && (placed.some(b=>x<b.x+b.w+15 && x+w+15>b.x && Math.abs(y-b.y)<40)
+    || w>area.getBBox().width*1.3)){
+    label.remove(); return;
+  }
+  label.setAttribute('x',x);label.setAttribute('y',y);
+  placed.push({x,y,w});
+ }
+ pin.setAttribute('cx',p.dataset.x);pin.setAttribute('cy',p.dataset.y);
+ place(p,mapLabel,true);
+ if(svg.clientWidth>420){
+  const neighbors=p.dataset.neighbors.split('|');
+  for(const a of areas.filter(a=>neighbors.includes(a.dataset.name))){
+   const label=document.createElementNS(svg.namespaceURI,'text');
+   label.setAttribute('class','peer');peers.append(label);place(a,label,false);
+  }
+ }
+}
+window.addEventListener('resize',()=>labelArea(areas.find(a=>a.classList.contains('active'))));
+function paint(){
+ const values=areas.map(p=>Number(p.dataset.values.split(',')[metric.selectedIndex]));
+ const min=Math.min(...values),max=Math.max(...values);
+ const format=v=>metric.selectedIndex?v.toLocaleString('en-US')+' requests':v.toFixed(1)+'%';
+ legend.firstElementChild.textContent=format(min);
+ legend.lastElementChild.textContent=format(max);
+ areas.forEach((p,i)=>{
+  const t=(values[i]-min)/(max-min);
+  p.style.fill='rgb('+[87-87*t,144-88*t,140-91*t].map(Math.round).join(',')+')';
+  p.setAttribute('aria-label',p.dataset.name+' · '+format(values[i]));
+  p.onfocus=p.onmouseenter=p.onclick=()=>{
+   areas.forEach(a=>{
+    a.classList.toggle('active',a===p);
+    a.setAttribute('aria-pressed',String(a===p));
+   });
+   reading.textContent=p.getAttribute('aria-label');
+   labelArea(p);
+  };
+  p.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();p.onclick()}};
+ });
+ (areas.find(a=>a.classList.contains('active'))||areas.find(a=>a.dataset.name==='West Roxbury')).onclick();
+}
+metric.onchange=paint;paint();
+byId('printLimits').append(document.querySelector('aside').cloneNode(true));
+let wasOpen;
+window.onbeforeprint=()=>{wasOpen=models.open;models.open=true};
+window.onafterprint=()=>{models.open=wasOpen};
+for(const table of document.querySelectorAll('table:not(.forest)')){
+ const wrap=document.createElement('div');
+ wrap.className='scroll';
+ table.before(wrap);wrap.append(table);
+ table.setAttribute('aria-label',table.closest('details').querySelector('summary').textContent);
+ const headers=[...table.tHead.rows[0].cells];
+ headers.forEach((th,index)=>{
+  const button=document.createElement('button');
+  button.textContent=th.textContent;
+  button.setAttribute("aria-label","Sort by "+th.textContent);
+  th.replaceChildren(button);
+  button.onclick=()=>{
+   const asc=th.getAttribute('aria-sort')!=='ascending';
+   headers.forEach(h=>h.removeAttribute('aria-sort'));
+   th.setAttribute('aria-sort',asc?'ascending':'descending');
+   const body=table.tBodies[0];
+   const key=row=>{
+    const cell=row.cells[index], value=cell.dataset.value||cell.textContent.replaceAll(',','');
+    return value.includes('—')?'':value;
+   };
+   const numeric=button.textContent!=='Opened' && button.textContent!=='Neighborhood';
+   const ordered=[...body.rows].sort((a,b)=>{
+    const x=key(a),y=key(b);
+    if(!x||!y)return Number(!x)-Number(!y);
+    return (asc?1:-1)*(numeric?parseFloat(x)-parseFloat(y):x.localeCompare(y));
+   });
+   body.append(...ordered);
+  };
+ });
+}
+async function start(){
+ const bytes=Uint8Array.from(atob(packed),c=>c.charCodeAt(0));
+ const rows=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ const keys=['Year','Month','System','Category','Neighborhood'], inputs=[];
+ const vals=r=>[r[0].slice(0,4),r[0].slice(5),r[1],r[2],r[3]];
+ for(let i=0;i<keys.length;i++){const label=document.createElement('label'),sel=document.createElement('select');label.append(keys[i],sel);filters.append(label);sel.add(new Option('All',''));for(const v of [...new Set(rows.map(r=>vals(r)[i]))].sort())sel.add(new Option(v,v));sel.onchange=draw;inputs.push(sel)}
+ function med(a){if(!a.length)return '—';a.sort((x,y)=>x-y);const k=Math.floor(a.length/2);return ((a[k]+a[Math.floor((a.length-1)/2)])/120).toFixed(1)}
+ function draw(){let total=0,closed=[],months=new Map();for(const r of rows){const v=vals(r);if(inputs.some((s,i)=>s.value&&s.value!==v[i]))continue;const m=months.get(r[0])||[0,[],false];m[2]=m[2]||r[6];m[0]+=r[4];total+=r[4];for(const h of r[5]){m[1].push(h);closed.push(h)}months.set(r[0],m)}
+ const missing=total-closed.length;
+ stats.textContent=total?total.toLocaleString('en-US')+' requests, '+(closed.length?'median '+med(closed)+' hours':'no recorded closures')+', '+(100*missing/total).toFixed(1)+'% without a close date ('+missing.toLocaleString('en-US')+').':'No requests match these filters.';
+ trend.closest('table').querySelectorAll('th').forEach(h=>h.removeAttribute('aria-sort'));
+ trend.replaceChildren();
+ const max=Math.max(1,...[...months.values()].map(m=>m[0]));
+ for(const [date,m] of [...months].sort()){
+  const tr=trend.insertRow();
+  tr.insertCell().textContent=date+(m[2]?' (recent, medians understate waits)':'');
+  tr.insertCell().textContent=m[0].toLocaleString('en-US');
+  const cell=tr.insertCell(),bar=document.createElement('span');
+  cell.dataset.value=m[0];
+  bar.className='bar';bar.style.width=100*m[0]/max+'%';cell.append(bar);
+  tr.insertCell().textContent=med(m[1]);
+  tr.insertCell().textContent=(100*(1-m[1].length/m[0])).toFixed(1)+'%';
+ }
+ }
+ draw()}
+ start().catch(e=>stats.textContent='Could not load the dashboard. Open it in a recent version of Chrome or Edge.')
+</script></html>

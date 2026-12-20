@@ -1,0 +1,35 @@
+{
+  "acs_vintage": "2020-2024",
+  "sources": [
+    {
+      "file": "data/raw/geography/census2020_bg_neighborhoods.json",
+      "url": "https://data.boston.gov/dataset/2513408b-b130-43f6-83d6-0f896ff3b2cc/resource/37c3db4c-e1c8-44b2-83ef-e4f6ada613ed/download/census2020_bg_neighborhoods.json",
+      "bytes": 322304,
+      "sha256": "9917afa67c77b3f7a4e13637b21af60ec348cee0cd18bca92a0c87adf9d7134f"
+    },
+    {
+      "file": "data/raw/geography/census2020_blockgroups.json",
+      "url": "https://data.boston.gov/dataset/c478b600-3e3e-46fd-9f57-da89459e9928/resource/98201cf0-8aa9-4751-a34d-4d45191a3456/download/census2020_blockgroups.json",
+      "bytes": 1546250,
+      "sha256": "624748e55266281c1746278d9fbde034ba85f0e4fd6b7a01f5ef7c2e0b4f700e"
+    },
+    {
+      "file": "data/raw/acs2024/acsdt5y2024-b01003.dat",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+      "bytes": 18313708,
+      "sha256": "38d1a992bb058d184009b10b9b34987279aee575e4323165cfb5706c69b6ca90"
+    },
+    {
+      "file": "data/raw/acs2024/acsdt5y2024-b25003.dat",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+      "bytes": 26901770,
+      "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c"
+    },
+    {
+      "file": "data/raw/acs2024/acsdt5y2024-b19001.dat",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19001.dat",
+      "bytes": 68953041,
+      "sha256": "1af421b3b9d0f85dbd938cd518ad5d01c693fa2870f24e1089552ea5c1e6683f"
+    }
+  ]
+}

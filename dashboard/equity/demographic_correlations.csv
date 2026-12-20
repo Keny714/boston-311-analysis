@@ -1,0 +1,5 @@
+predictor,outcome,neighborhoods,spearman_rho,p_value_exploratory
+median_household_income_approx,adjusted_mean_capped_hours,23,0.25889328063241107,0.23293245624868342
+median_household_income_approx,adjusted_unclosed_30d,23,0.2934782608695652,0.17410392307985514
+renter_share,adjusted_mean_capped_hours,23,-0.23023715415019763,0.29056428242728877
+renter_share,adjusted_unclosed_30d,23,-0.3577075098814229,0.09377491130691878

@@ -1,0 +1,12 @@
+{
+  "geography_accounting": "passed",
+  "pooled_weights_sum_to_one": "passed",
+  "outcome_ranges": "passed",
+  "effect_size_ranges": "passed",
+  "unique_complete_ACS_block_groups": 581,
+  "ACS_household_totals_agree": "passed",
+  "within_category_year_tests": 105,
+  "test_q_below_005": 72,
+  "bootstrap_replicates": 500,
+  "bootstrap_seed": 311
+}

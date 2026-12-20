@@ -1,0 +1,337 @@
+ source_dataset | source_rows | removed_missing_id | removed_duplicate | removed_missing_open | removed_negative_duration | retained 
+----------------+-------------+--------------------+-------------------+----------------------+---------------------------+----------
+ raw_2025       |      276093 |                  0 |                 0 |                    0 |                         0 |   276093
+ raw_2026       |      191730 |                  0 |                 0 |                    0 |                         0 |   191730
+ raw_new_system |      108278 |                  0 |                 0 |                    0 |                         0 |   108278
+(3 rows)
+
+ source_dataset | open_year | requests |         first_open         |         last_open          | no_close | missing_category | missing_neighborhood 
+----------------+-----------+----------+----------------------------+----------------------------+----------+------------------+----------------------
+ raw_2025       |      2025 |   276093 | 2025-01-01 00:04:29.143    | 2025-12-31 23:58:57.723    |    70222 |                0 |                 1875
+ raw_2026       |      2026 |   191730 | 2026-01-01 00:09:33.993    | 2026-11-10 16:20:23.88     |    62534 |                0 |                  600
+ raw_new_system |      2025 |     4129 | 2025-08-01 02:35:06.539    | 2025-12-31 16:37:48.170618 |      332 |                4 |                   33
+ raw_new_system |      2026 |   104149 | 2026-01-01 04:27:52.621323 | 2026-12-13 05:22:59.847645 |    12102 |               61 |                  510
+(4 rows)
+
+ source_system |                        category_original                        | requests 
+---------------+-----------------------------------------------------------------+----------
+ legacy        | Parking Enforcement                                             |   113255
+ legacy        | Requests for Street Cleaning                                    |    31926
+ legacy        | Improper Storage of Trash (Barrels)                             |    31033
+ legacy        | CE Collection                                                   |    25325
+ legacy        | Request for Pothole Repair                                      |    19492
+ legacy        | Needle Pickup                                                   |    18489
+ legacy        | Unshoveled Sidewalk                                             |    18209
+ legacy        | Missed Trash/Recycling/Yard Waste/Bulk Item                     |    15048
+ legacy        | Request for Snow Plowing                                        |    13442
+ legacy        | Poor Conditions of Property                                     |    13410
+ legacy        | Pick up Dead Animal                                             |    11949
+ legacy        | Sign Repair                                                     |    11789
+ legacy        | Rodent Activity                                                 |    10861
+ legacy        | Sidewalk Repair (Make Safe)                                     |    10299
+ legacy        | Abandoned Vehicles                                              |     9466
+ legacy        | Traffic Signal Inspection                                       |     8500
+ legacy        | Request for Recycling Cart                                      |     6355
+ legacy        | Recycling Cart Return                                           |     6165
+ legacy        | Illegal Dumping                                                 |     5352
+ legacy        | Unsatisfactory Living Conditions                                |     4913
+ legacy        | Tree Maintenance Requests                                       |     4714
+ legacy        | Graffiti Removal                                                |     4296
+ legacy        | Pest Infestation - Residential                                  |     4244
+ legacy        | Empty Litter Basket                                             |     3986
+ legacy        | Sticker Request                                                 |     3606
+ legacy        | Ground Maintenance                                              |     3605
+ legacy        | Equipment Repair                                                |     3227
+ legacy        | Street Light Outages                                            |     2917
+ legacy        | Encampments                                                     |     2223
+ legacy        | Contractor Complaints                                           |     2065
+ legacy        | Heat - Excessive  Insufficient                                  |     2006
+ legacy        | New Tree Requests                                               |     1965
+ legacy        | Abandoned Bicycle                                               |     1783
+ legacy        | Space Savers                                                    |     1738
+ legacy        | New Sign  Crosswalk or Pavement Marking                         |     1684
+ legacy        | Contractors Complaint                                           |     1561
+ legacy        | Work w/out Permit                                               |     1551
+ legacy        | Animal Generic Request                                          |     1513
+ legacy        | PWD Graffiti                                                    |     1467
+ legacy        | Loud Parties/Music/People                                       |     1433
+ legacy        | Public Works General Request                                    |     1378
+ legacy        | Working Beyond Hours                                            |     1376
+ legacy        | Requests for Traffic Signal Studies or Reviews                  |     1301
+ legacy        | General Comments For a Program or Policy                        |     1279
+ legacy        | Building Inspection Request                                     |     1265
+ legacy        | Transportation General Request                                  |     1253
+ legacy        | Unsanitary Conditions - Establishment                           |     1248
+ legacy        | Maintenance Complaint - Residential                             |     1229
+ legacy        | Electrical                                                      |     1126
+ legacy        | Roadway Repair                                                  |     1041
+ legacy        | Catchbasin                                                      |      959
+ legacy        | Mice Infestation - Residential                                  |      833
+ legacy        | Missing Sign                                                    |      710
+ legacy        | Tree Emergencies                                                |      700
+ legacy        | Unsafe Dangerous Conditions                                     |      617
+ legacy        | Traffic Signal Repair                                           |      610
+ legacy        | Parks Lighting/Electrical Issues                                |      562
+ legacy        | BWSC General Request                                            |      560
+ legacy        | Misc. Snow Complaint                                            |      525
+ legacy        | Sidewalk Cover / Manhole                                        |      501
+ legacy        | Protection of Adjoining Property                                |      479
+ legacy        | Fire Hydrant                                                    |      471
+ legacy        | Unsanitary Conditions - Food                                    |      450
+ legacy        | Unsatisfactory Utilities - Electrical  Plumbing                 |      398
+ legacy        | Chronic Dampness/Mold                                           |      396
+ legacy        | Food Alert - Confirmed                                          |      354
+ legacy        | General Traffic Engineering Request                             |      325
+ legacy        | Illegal Auto Body Shop                                          |      313
+ legacy        | Short Term Rental                                               |      293
+ legacy        | Street Light Knock Downs                                        |      292
+ legacy        | Park Improvement Requests                                       |      275
+ legacy        | Construction Debris                                             |      271
+ legacy        | Utility Casting Repair                                          |      264
+ legacy        | General Comments For An Employee                                |      250
+ legacy        | Food Alert - Unconfirmed                                        |      245
+ legacy        | Work Hours-Loud Noise Complaints                                |      243
+ legacy        | Major System Failure                                            |      234
+ legacy        | Illegal Vending                                                 |      230
+ legacy        | Exceeding Terms of Permit                                       |      226
+ legacy        | Illegal Posting of Signs                                        |      225
+ legacy        | Cross Metering - Sub-Metering                                   |      220
+ legacy        | Roadway Flooding                                                |      220
+ legacy        | Egress                                                          |      208
+ legacy        | Maintenance - Homeowner                                         |      208
+ legacy        | Pavement Marking Inspection                                     |      206
+ legacy        | Abandoned Building                                              |      205
+ legacy        | General Lighting Request                                        |      202
+ legacy        | Parking on Front/Back Yards (Illegal Parking)                   |      189
+ legacy        | Overflowing or Un-kept Dumpster                                 |      189
+ legacy        | Student Move-in Issues                                          |      188
+ legacy        | No Utilities Residential - Water                                |      180
+ legacy        | Illegal Occupancy                                               |      175
+ legacy        | BWSC Pothole                                                    |      173
+ legacy        | Parking Meter Repairs                                           |      171
+ legacy        | Parks General Request                                           |      163
+ legacy        | Squalid Living Conditions                                       |      150
+ legacy        | Bicycle Issues                                                  |      147
+ legacy        | Automotive Noise Disturbance                                    |      142
+ legacy        | Plumbing                                                        |      137
+ legacy        | Illegal Rooming House                                           |      135
+ legacy        | Request for Snow Plowing (Emergency Responder)                  |      128
+ legacy        | Request for Litter Basket Installation                          |      127
+ legacy        | Litter Basket Maintenance                                       |      110
+ legacy        | Bed Bugs                                                        |      106
+ legacy        | No Utilities Residential - Electricity                          |       88
+ legacy        | Municipal Parking Lot Complaints                                |       83
+ legacy        | Trash on Vacant Lot                                             |       76
+ legacy        | Unsanitary Conditions - Employees                               |       71
+ legacy        | Zoning                                                          |       68
+ legacy        | No-Tow Complaint Confirmation                                   |       63
+ legacy        | Undefined Noise Disturbance                                     |       58
+ legacy        | Fire in Food Establishment                                      |       57
+ legacy        | Dumpster & Loading Noise Disturbances                           |       49
+ legacy        | Sewage/Septic Back-Up                                           |       49
+ legacy        | Tree in Park                                                    |       47
+ legacy        | City/State Snow Issues                                          |       46
+ legacy        | Rooftop & Mechanical Disturbances                               |       43
+ legacy        | Sidewalk Repair                                                 |       43
+ legacy        | Poor Ventilation                                                |       40
+ legacy        | Pigeon Infestation                                              |       38
+ legacy        | Cemetery Maintenance Request                                    |       37
+ legacy        | Overcrowding                                                    |       34
+ legacy        | Valet Parking Problems                                          |       33
+ legacy        | Scanning Overcharge                                             |       30
+ legacy        | Mechanical                                                      |       29
+ legacy        | Pole Compliance                                                 |       29
+ legacy        | Mosquitoes (West Nile)                                          |       28
+ legacy        | Notification                                                    |       28
+ legacy        | Animal Noise Disturbances                                       |       26
+ legacy        | No Utilities Residential - Gas                                  |       26
+ legacy        | Rental Unit Delivery Conditions                                 |       25
+ legacy        | Private Parking Lot Complaints                                  |       23
+ legacy        | Carbon Monoxide                                                 |       22
+ legacy        | Item Price Missing                                              |       20
+ legacy        | Lead                                                            |       19
+ legacy        | Install New Lighting                                            |       18
+ legacy        | Planting                                                        |       17
+ legacy        | Fire Department Request                                         |       17
+ legacy        | Occupying W/Out A Valid CO/CI                                   |       15
+ legacy        | No Utilities - Food Establishment - Water                       |       14
+ legacy        | Bridge Maintenance                                              |       14
+ legacy        | Unit Pricing Wrong/Missing                                      |       13
+ legacy        | Knockdown Replacement                                           |       12
+ legacy        | No Utilities - Food Establishment - Flood                       |       11
+ legacy        | Upgrade Existing Lighting                                       |       11
+ legacy        | Aircraft Noise Disturbance                                      |       10
+ legacy        | Billing Complaint                                               |       10
+ legacy        | Short Measure - Gas                                             |       10
+ legacy        | No Utilities - Food Establishment - Sewer                       |        9
+ legacy        | Phone Bank Service Inquiry                                      |        8
+ legacy        | Requests for Directional or Roadway Changes                     |        7
+ legacy        | News Boxes                                                      |        5
+ legacy        | No Price on Gas/Wrong Price                                     |        5
+ legacy        | Rat Bite                                                        |        5
+ legacy        | Utility Call-In                                                 |        5
+ legacy        | Product Short Measure                                           |        4
+ legacy        | No Utilities - Food Establishment - Electricity                 |        4
+ legacy        | Snow/Ice Control                                                |        3
+ legacy        | Boston Public Health Commission (BPHC)                          |        3
+ legacy        | Scale Not Visible                                               |        3
+ legacy        | Illegal Use                                                     |        2
+ legacy        | Walk-In Service Inquiry                                         |        2
+ legacy        | Oil Truck - Short Measure                                       |        2
+ legacy        | StreetLight Pole WO                                             |        2
+ legacy        | Oil Truck - No Receipt                                          |        2
+ legacy        | Water in Gas - High Priority                                    |        2
+ legacy        | Sign Shop WO                                                    |        1
+ legacy        | Oil Truck - No Price Per Gallon                                 |        1
+ new           | Litter & Debris                                                 |    13658
+ new           | Illegal Parking                                                 |    11921
+ new           | Missed Waste Pick-up                                            |     5752
+ new           | Street Light Outage                                             |     5541
+ new           | Domestic Animal Issue                                           |     5239
+ new           | Improper Trash Storage                                          |     4329
+ new           | Dead Animal General                                             |     4149
+ new           | Illegal Dumping or Disposal                                     |     4001
+ new           | Trash Placed Out Early                                          |     3968
+ new           | Sidewalk Repair                                                 |     3469
+ new           | Wild Animal Issue                                               |     3467
+ new           | Fallen Tree or Branches                                         |     3124
+ new           | Pothole                                                         |     2836
+ new           | Pruning Request                                                 |     2811
+ new           | Overflowing Trash                                               |     2720
+ new           | Needle Pickup                                                   |     2482
+ new           | Illegally Blocked Sidewalk                                      |     2384
+ new           | Park Groundskeeping                                             |     2149
+ new           | Other                                                           |     2095
+ new           | Illegal Graffiti                                                |     1692
+ new           | Utility Contractor Complaints                                   |     1497
+ new           | Tree or Stump Removal                                           |     1411
+ new           | Broken Park Equipment                                           |     1366
+ new           | Overgrown Weeds                                                 |     1276
+ new           | Street Light Other                                              |     1237
+ new           | Sticker Request                                                 |      933
+ new           | Construction Debris                                             |      889
+ new           | Traffic Signal Request                                          |      806
+ new           | Abandoned Vehicles                                              |      788
+ new           | Street Light Knockdown                                          |      769
+ new           | Rat Activity                                                    |      762
+ new           | Missing / Knocked Down Sign                                     |      760
+ new           | Unauthorized Signage                                            |      571
+ new           | Planting Request                                                |      567
+ new           | New / Modified Sign Request                                     |      500
+ new           | Parks General Request                                           |      454
+ new           | Lost Pet                                                        |      394
+ new           | Park Litter & Debris                                            |      370
+ new           | Unsatisfactory Living Conditions                                |      300
+ new           | Ballfield Issue                                                 |      296
+ new           | Student Move-In (Trash Collection)                              |      280
+ new           | Park Overflowing Trash Can                                      |      256
+ new           | Broken Public Waste Receptacle                                  |      250
+ new           | Park Light Outage                                               |      250
+ new           | Unauthorized Vending                                            |      243
+ new           | No Building Permit or Violation of Permit                       |      207
+ new           | Code Enforcement Collection                                     |      165
+ new           | Install New Signal                                              |      161
+ new           | Building Maintenance Violations                                 |      150
+ new           | Request New Markings                                            |      144
+ new           | Insufficient Heat                                               |      140
+ new           | Crosswalk Maintenance                                           |      133
+ new           | Building Contractor Complaint                                   |      131
+ new           | Traffic Signal Knockdown                                        |      130
+ new           | Street Light Electrical Safety                                  |      130
+ new           | Pest Infestation - Residential                                  |      126
+ new           | Unsanitary Conditions at Establishment                          |      120
+ new           | Illegal Yard Parking                                            |      101
+ new           | Lane Divider                                                    |       98
+ new           | Park Dead Animal                                                |       98
+ new           | Park Suggestions                                                |       88
+ new           | Park Graffiti                                                   |       79
+ new           | Road Marking Maintenance                                        |       77
+ new           | General Emergency                                               |       77
+ new           | Request New Public Waste Receptacle                             |       70
+ new           |                                                                 |       65
+ new           | Abandoned Bicycles                                              |       64
+ new           | Request New Crosswalk                                           |       58
+ new           | ISD Emergency Response                                          |       57
+ new           | Unsafe Structure                                                |       57
+ new           | Locked Gates                                                    |       45
+ new           | Food Alert Unconfirmed                                          |       37
+ new           | Unsatisfactory Utilities - (Electrical, Plumbing) - Residential |       34
+ new           | Utility Casting Repair                                          |       32
+ new           | Cemetery Maintenance                                            |       31
+ new           | Fences/Guardrails/Bollards                                      |       29
+ new           | Missing Manhole Cover                                           |       28
+ new           | Dropped Personal Item                                           |       28
+ new           | Parking Meter Repairs                                           |       26
+ new           | Adjoining Property Construction                                 |       25
+ new           | Bicycle Racks / Bicycle Parking                                 |       23
+ new           | Damaged/Faded Sign                                              |       18
+ new           | Municipal Lots                                                  |       18
+ new           | ISD Other                                                       |       16
+ new           | Bluebikes                                                       |       14
+ new           | Illegal Work at a Legal Auto Body Shop                          |       14
+ new           | Illegal Use and Occupancy of Property                           |       14
+ new           | No Utilities (Electrical, Gas, Water)                           |       14
+ new           | Displacement Emergency                                          |       13
+ new           | Exterior Complaint - Residential                                |       10
+ new           | Knocked Down Sign                                               |        8
+ new           | Sewage/Septic Back-Up                                           |        8
+ new           | Illegal Rooming House                                           |        7
+ new           | Short Term Rental                                               |        7
+ new           | Cross Metering                                                  |        7
+ new           | PWD General                                                     |        7
+ new           | Overflowing or Un-kept Dumpster                                 |        6
+ new           | OPC Public Inquiry                                              |        5
+ new           | Bridge Maintenance                                              |        4
+ new           | Moving Permits                                                  |        3
+ new           | News Boxes                                                      |        2
+ new           | Smoke / Carbon Monoxide Detector                                |        2
+ new           | Overcrowding                                                    |        2
+ new           | Emergency Responder Snow Plowing                                |        1
+ new           | Fire or Flood in Food Establishment                             |        1
+ new           | Snow Plowing                                                    |        1
+(274 rows)
+
+ source_dataset |   month    | requests 
+----------------+------------+----------
+ raw_2025       | 2025-01-01 |    19285
+ raw_2025       | 2025-02-01 |    21510
+ raw_2025       | 2025-03-01 |    22803
+ raw_2025       | 2025-04-01 |    22441
+ raw_2025       | 2025-05-01 |    24106
+ raw_2025       | 2025-06-01 |    25047
+ raw_2025       | 2025-07-01 |    25435
+ raw_2025       | 2025-08-01 |    28933
+ raw_2025       | 2025-09-01 |    28847
+ raw_2025       | 2025-10-01 |    22634
+ raw_2025       | 2025-11-01 |    18478
+ raw_2025       | 2025-12-01 |    16574
+ raw_2026       | 2026-01-01 |    28927
+ raw_2026       | 2026-02-01 |    30589
+ raw_2026       | 2026-03-01 |    26872
+ raw_2026       | 2026-04-01 |    21285
+ raw_2026       | 2026-05-01 |    22811
+ raw_2026       | 2026-06-01 |    20304
+ raw_2026       | 2026-07-01 |    10728
+ raw_2026       | 2026-08-01 |    12254
+ raw_2026       | 2026-09-01 |    11820
+ raw_2026       | 2026-10-01 |     5772
+ raw_2026       | 2026-11-01 |      368
+ raw_new_system | 2025-08-01 |      539
+ raw_new_system | 2025-09-01 |      418
+ raw_new_system | 2025-10-01 |      790
+ raw_new_system | 2025-11-01 |     1295
+ raw_new_system | 2025-12-01 |     1087
+ raw_new_system | 2026-01-01 |     1074
+ raw_new_system | 2026-02-01 |      899
+ raw_new_system | 2026-03-01 |     1784
+ raw_new_system | 2026-04-01 |     1885
+ raw_new_system | 2026-05-01 |     3212
+ raw_new_system | 2026-06-01 |     6073
+ raw_new_system | 2026-07-01 |    13311
+ raw_new_system | 2026-08-01 |    15402
+ raw_new_system | 2026-09-01 |    15561
+ raw_new_system | 2026-10-01 |    17518
+ raw_new_system | 2026-11-01 |    19528
+ raw_new_system | 2026-12-01 |     7902
+(40 rows)
+

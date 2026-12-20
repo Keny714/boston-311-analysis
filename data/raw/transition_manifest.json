@@ -1,0 +1,29 @@
+[
+  {
+    "file": "new_system_2025_2026.csv",
+    "resource_id": "254adca6-64ab-4c5c-9fc0-a6da622be185",
+    "url": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/254adca6-64ab-4c5c-9fc0-a6da622be185/download/tmp_wbm2dmn.csv",
+    "retrieved_date": "2026-12-13",
+    "catalog_last_modified": "2026-12-13T16:25:18.012860",
+    "bytes": 38472481,
+    "sha256": "f8289975fd252c8563512d0c43f9c5a504d2a56047ce35fe5228ea98f7ec8461"
+  },
+  {
+    "file": "legacy_2026.csv",
+    "resource_id": "1a0b420d-99f1-4887-9851-990b2a5a6e17",
+    "url": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/1a0b420d-99f1-4887-9851-990b2a5a6e17/download/tmpjitne6bm.csv",
+    "retrieved_date": "2026-12-13",
+    "catalog_last_modified": "2026-12-13T16:26:11.996989",
+    "bytes": 107894233,
+    "sha256": "3e6789cbb1a4a99e294c7fca3b12bde106db5ea4158d06652cb931c884068ab2"
+  },
+  {
+    "file": "legacy_2025.csv",
+    "resource_id": "9d7c2214-4709-478a-a2e8-fb2020a5bb94",
+    "url": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/9d7c2214-4709-478a-a2e8-fb2020a5bb94/download/lagan_311_open_data_2025_rvsd3.csv",
+    "retrieved_date": "2026-12-13",
+    "catalog_last_modified": "2026-09-18T01:27:22.633344",
+    "bytes": 159465243,
+    "sha256": "9924067503d044b376001f3fa3ddfc8d378f321e5da8c761d47e8a863a957a56"
+  }
+]

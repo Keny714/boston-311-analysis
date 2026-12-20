@@ -1,0 +1,10 @@
+category,neighborhood,requests,events,censored,unclosed30
+Parking Enforcement,East Boston,12722,11361,1361,0.12725986480113163
+Parking Enforcement,West Roxbury,1657,1365,292,0.22691611345805662
+Parking Enforcement,Dorchester,15262,13456,1806,0.1383173895950716
+Requests for Street Cleaning,East Boston,2903,2838,65,0.02549087151222872
+Requests for Street Cleaning,West Roxbury,937,893,44,0.05122732123799366
+Requests for Street Cleaning,Dorchester,8322,7967,355,0.04650324441240093
+Improper Storage of Trash (Barrels),East Boston,2806,2801,5,0.002138275124732718
+Improper Storage of Trash (Barrels),West Roxbury,414,411,3,0.0072463768115942065
+Improper Storage of Trash (Barrels),Dorchester,4592,4569,23,0.009364111498257837

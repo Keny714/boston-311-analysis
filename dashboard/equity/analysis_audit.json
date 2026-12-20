@@ -1,0 +1,13 @@
+{
+  "cohort_records": 614545,
+  "coordinate_matched_records": 611685,
+  "eligible_neighborhoods": 23,
+  "excluded_small_neighborhoods": {},
+  "common_category_year_cells": 5,
+  "common_categories": 3,
+  "common_support_records": 146641,
+  "common_support_fraction_of_matched": 0.2397328690420723,
+  "census_block_groups": 581,
+  "assigned_block_groups": 581,
+  "demographic_neighborhoods": 24
+}

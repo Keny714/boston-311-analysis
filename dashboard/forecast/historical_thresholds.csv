@@ -1,0 +1,158 @@
+type,median,size
+Abandoned Bicycle,42.82689527777778,369
+Abandoned Building,38.59772347222222,26
+Abandoned Vehicles,642.0568472222222,1643
+Abandoned Vehicles - Private Tow,310.72234166666664,1
+Aircraft Noise Disturbance,24.795389722222225,1
+Animal Generic Request,2.4293602777777776,1475
+Animal Noise Disturbances,9.770870833333333,22
+Automotive Noise Disturbance,0.5133079166666668,8
+BWSC General Request,66.00213472222222,84
+BWSC Pothole,68.74721305555556,39
+Bed Bugs,142.35015277777777,46
+Bicycle Issues,225.9085976388889,12
+Bridge Maintenance,635.968157361111,2
+Building Inspection Request,95.52752138888889,223
+CE Collection,2.4194791666666666,6334
+Carbon Monoxide,115.1813075,3
+Catchbasin,135.60082583333335,119
+Cemetery Maintenance Request,10.981499166666666,15
+Chronic Dampness/Mold,188.42812819444447,76
+City/State Snow Issues,4.612226944444444,5
+Construction Debris,5.456300833333334,85
+Contractor Complaints,157.37724541666665,450
+Contractors Complaint,103.28545555555556,357
+Cross Metering - Sub-Metering,201.48709541666668,58
+Dumpster & Loading Noise Disturbances,48.75580097222222,14
+Egress,60.29418333333333,27
+Electrical,84.85451208333333,336
+Empty Litter Basket,2.7594111111111115,1450
+Equipment Repair,45.24449361111111,1219
+Exceeding Terms of Permit,71.09299722222222,58
+Fire Hydrant,87.78649305555555,80
+Fire in Food Establishment,20.10924763888889,26
+Food Alert - Confirmed,26.487468333333332,93
+Food Alert - Unconfirmed,24.421249027777776,84
+General Comments For An Employee,14.029427777777776,54
+General Comments For a Program or Policy,16.248720416666664,220
+General Lighting Request,4.430451805555556,410
+General Traffic Engineering Request,2.649808333333333,33
+Graffiti Removal,881.1679805555556,525
+Ground Maintenance,24.186585277777777,1469
+Heat - Excessive  Insufficient,44.62079916666667,468
+Illegal Auto Body Shop,21.58252777777778,79
+Illegal Dumping,3.0924579166666666,1280
+Illegal Occupancy,78.12828333333333,17
+Illegal Posting of Signs,12.332368472222221,30
+Illegal Rooming House,60.28630138888889,12
+Illegal Vending,2.4883162499999996,50
+Improper Storage of Trash (Barrels),3.2134963888888888,8283
+Install New Lighting,15.631784166666668,5
+Item Price Missing,18.99438416666667,4
+Knockdown Replacement,16.178461944444443,48
+Lead,199.0824763888889,6
+Litter Basket Maintenance,1.8383472222222224,65
+Loud Parties/Music/People,31.608104722222222,73
+Maintenance - Homeowner,71.89337166666667,20
+Maintenance Complaint - Residential,129.00089402777778,122
+Major System Failure,3.0485075000000004,144
+Mattress_Pickup,102.26612958333334,12522
+Mechanical,301.80281583333334,3
+Mice Infestation - Residential,194.97119541666666,184
+Misc. Snow Complaint,0.0828563888888889,1
+Missed Trash/Recycling/Yard Waste/Bulk Item,11.779876527777777,5080
+Missing Sign,100.59849263888889,266
+Mosquitoes (West Nile),7.029116666666668,4
+Municipal Parking Lot Complaints,121.31885555555556,3
+Needle Pickup,0.8510677777777778,3261
+New Sign  Crosswalk or Pavement Marking,15.230303611111111,300
+New Tree Requests,64.7039436111111,417
+No Price on Gas/Wrong Price,94.06467125,2
+No Utilities - Food Establishment - Electricity,45.55600833333334,3
+No Utilities - Food Establishment - Flood,45.74664083333334,11
+No Utilities - Food Establishment - Sewer,0.05931666666666666,1
+No Utilities - Food Establishment - Water,16.531174999999998,16
+No Utilities Residential - Electricity,26.595320833333336,30
+No Utilities Residential - Gas,30.02563611111111,3
+No Utilities Residential - Water,43.96288694444445,69
+No-Tow Complaint Confirmation,8.931932222222223,33
+Notification,10.561993055555556,2
+Occupying W/Out A Valid CO/CI,212.04737583333332,3
+Overcrowding,120.63351472222222,9
+Overflowing or Un-kept Dumpster,18.682135694444444,60
+PWD Graffiti,8.658916666666666,765
+Park Improvement Requests,24.08903138888889,23
+Parking Enforcement,10.572605555555555,25399
+Parking on Front/Back Yards (Illegal Parking),4.809066111111111,88
+Parks General Request,62.47108527777778,35
+Parks Lighting/Electrical Issues,24.501052777777776,108
+Pavement Marking Inspection,42.11977180555556,76
+Pest Infestation - Residential,37.38282263888889,550
+Phone Bank Service Inquiry,2.9130883333333335,10
+Pick up Dead Animal,1.1734194444444446,2801
+Pigeon Infestation,6.574581388888888,7
+Planting,93.86679722222223,8
+Plumbing,24.37752138888889,21
+Pole Compliance,104.39487875,28
+Poor Conditions of Property,3.290551388888889,3586
+Poor Ventilation,46.546999166666666,11
+Product Short Measure,27.0616175,3
+Protection of Adjoining Property,59.92020458333333,62
+Public Works General Request,16.968350555555556,298
+Rat Bite,1.4888324999999998,1
+Recycling Cart Return,484.4168638888889,1949
+Rental Unit Delivery Conditions,102.12824722222223,3
+Request for Litter Basket Installation,20.726997222222224,77
+Request for Pothole Repair,25.107687916666666,5632
+Request for Recycling Cart,314.07893416666667,1899
+Request for Snow Plowing,1.776340277777778,154
+Request for Snow Plowing (Emergency Responder),1.3463690277777778,16
+Requests for Directional or Roadway Changes,23.530533333333334,1
+Requests for Street Cleaning,3.14509625,8656
+Requests for Traffic Signal Studies or Reviews,68.2332325,185
+Roadway Repair,3.5546694444444444,33
+Rodent Activity,21.409772777777775,1598
+Rooftop & Mechanical Disturbances,134.07670555555555,17
+Scale Not Visible,65.03841111111112,1
+Scanning Overcharge,22.752515694444444,4
+Schedule a Bulk Item Pickup,103.31796305555557,5619
+Schedule a Bulk Item Pickup SS,103.09346847222221,1964
+Sewage/Septic Back-Up,51.990165000000005,13
+Short Term Rental,79.07510083333334,65
+Sidewalk Cover / Manhole,68.94314263888889,88
+Sidewalk Repair,171.97040472222224,31
+Sidewalk Repair (Make Safe),20.931788333333333,1096
+Sign Repair,95.73166347222222,2560
+Sign Shop WO,1.5175602777777777,1
+Snow/Ice Control,0.9868630555555555,1
+Space Savers,10.191500833333333,81
+Squalid Living Conditions,161.04028847222224,14
+Sticker Request,13.993664722222222,959
+Street Light Knock Downs,2.250353611111111,248
+Street Light Outages,13.15611111111111,1679
+StreetLight Pole WO,16.322956388888887,17
+Student Move-in Issues,8.231109166666666,1
+Traffic Signal Inspection,7.7566999999999995,1579
+Traffic Signal Repair,7.738948055555555,23
+Transportation General Request,15.398125,25
+Trash on Vacant Lot,21.285141666666664,27
+Tree Emergencies,2.5632341666666667,233
+Tree Maintenance Requests,21.154462083333335,1858
+Tree in Park,19.982270416666665,18
+Undefined Noise Disturbance,6.873425,25
+Unit Pricing Wrong/Missing,44.31929361111111,5
+Unsafe Dangerous Conditions,90.76223694444445,110
+Unsanitary Conditions - Employees,22.12328527777778,35
+Unsanitary Conditions - Establishment,23.665130555555557,314
+Unsanitary Conditions - Food,26.87687875,106
+Unsatisfactory Living Conditions,169.41240083333335,893
+Unsatisfactory Utilities - Electrical  Plumbing,93.33385,85
+Unshoveled Sidewalk,2.649818333333333,395
+Upgrade Existing Lighting,0.022509166666666667,11
+Utility Call-In,65.84579555555555,1
+Utility Casting Repair,770.7264016666667,167
+Valet Parking Problems,8.294936111111111,2
+Work Hours-Loud Noise Complaints,299.5850311111111,74
+Work w/out Permit,76.19660472222222,269
+Working Beyond Hours,54.53255222222222,266
+Zoning,217.59951722222223,12
